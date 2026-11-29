@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#fff6f0">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="排队记录">
   <title>个人排队记录</title>
   <style>
@@ -116,6 +117,12 @@ button { color: inherit; }
 .deal-bottom button { border:0; background:linear-gradient(135deg,#ff851b,#ff4d17); color:#fff; border-radius:999px; font-weight:700; padding:8px 13px; }
 
 .app-shell { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+@media (display-mode: standalone) {
+  html, body { background: #fff1e9; }
+  .hero { flex: none; height: auto; padding-top: var(--safe-top); background: linear-gradient(#fff1e9, #fff9f6); }
+  .safe-top { display: none; }
+  .navbar { padding-left: max(10px, env(safe-area-inset-left)); padding-right: max(10px, env(safe-area-inset-right)); }
+}
 .navbar h1 { grid-column: 2; grid-row: 1; }
 .back-link {
   grid-column: 1; grid-row: 1; display: grid; place-items: center;
@@ -244,7 +251,7 @@ button { color: inherit; }
     <header class="hero">
       <div class="safe-top"></div>
       <div class="navbar">
-        <button class="back-link" id="backButton" type="button" aria-label="返回上一页"></button>
+        <button class="back-link" id="backButton" type="button" aria-label="返回排队管理"></button>
         <h1 id="pageTitle">排队管理</h1>
       </div>
     </header>
@@ -552,7 +559,7 @@ button { color: inherit; }
     const managing = route === "manage";
     $("manage").hidden = !managing;
     $("detail").hidden = managing;
-    $("backButton").hidden = managing || history.length <= 1;
+    $("backButton").hidden = managing;
     $("pageTitle").textContent = managing ? "排队管理" : route === "hongmei" ? "排队详情" : "个人排队详情";
     document.title = managing ? "个人排队管理" : stores[route].name + " · 个人排队记录";
     $("toast").textContent = "";
@@ -588,7 +595,7 @@ button { color: inherit; }
     $("feedback").textContent = "";
     updatePreview(new Date());
   });
-  $("backButton").addEventListener("click", () => history.back());
+  $("backButton").addEventListener("click", () => { location.replace("#manage"); });
   document.querySelectorAll("[data-toast]").forEach((button) => button.addEventListener("click", () => {
     clearTimeout(toastTimer);
     $("toast").textContent = button.dataset.toast;
