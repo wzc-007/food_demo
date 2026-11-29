@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#fff6f0">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="排队记录">
   <title>个人排队记录</title>
   <style>
@@ -122,6 +122,10 @@ button { color: inherit; }
   .hero { flex: none; height: auto; padding-top: var(--safe-top); background: linear-gradient(#fff1e9, #fff9f6); }
   .safe-top { display: none; }
   .navbar { padding-left: max(10px, env(safe-area-inset-left)); padding-right: max(10px, env(safe-area-inset-right)); }
+  @supports (-webkit-touch-callout: none) {
+    /* The iPhone Home Screen edge blur can extend below the reported safe area. */
+    .hero { padding-top: calc(var(--safe-top) + 28px); background: #fff1e9; }
+  }
 }
 .navbar h1 { grid-column: 2; grid-row: 1; }
 .back-link {
